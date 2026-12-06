@@ -1,0 +1,54 @@
+# Exact fingerprints of public OACP test vectors copied unchanged from Grantex
+# spec/examples/oacp. These are synthetic, published protocol examples, including
+# expired issuer.example signatures, not live credentials. Only each reviewed
+# copy commit/path/rule/line is triaged; scanner rules remain unchanged.
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1-extra.json:jwt:23
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1-extra.json:jwt:29
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1-extra.json:jwt:34
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1-extra.json:jwt:39
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-artifact-jws-v1.json:jwt:875
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:77
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:83
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:89
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:95
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:106
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:111
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:116
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:121
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:126
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:131
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:137
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:142
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:147
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:152
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:157
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:162
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:167
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:172
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:177
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:182
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:187
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:192
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:197
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:202
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:207
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:212
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:218
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:224
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:230
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:236
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:243
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:244
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:245
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:250
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:251
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:252
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:257
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:258
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:259
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:264
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:265
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:270
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:jwt:271
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:generic-api-key:89
+ecac19932fcccae815e5d8b79d0f279b115959e2:testdata/shared-spec/oacp/oacp-mandates-v1.json:generic-api-key:182
