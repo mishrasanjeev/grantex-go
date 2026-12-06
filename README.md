@@ -1,5 +1,10 @@
 # Grantex Go SDK
 
+Version v0.5.0 is the release candidate for OACP artifact and mandate
+verification APIs and budget-debit idempotency keys. A key
+only prevents duplicate debits when the server's replay flag is enabled;
+publication does not activate that flag. Check Release Status before upgrading.
+
 Version v0.4.3 adds typed DPDP client responses. Version v0.4.2 adds opt-in
 per-invocation current-authority checks and trusted
 principal/agent binding. Offline defaults remain unchanged. Verify public
@@ -204,6 +209,101 @@ products, err := client.Commerce.SearchCatalog(ctx, grantex.CommerceRecord{
 })
 ```
 
+### Verifying OACP artifacts
+
+> This is a source addition, not yet in a published release of this module.
+> Check [release status](https://docs.grantex.dev/release-status) before relying on
+> an installed version.
+
+`grantex.VerifyOacpArtifact` checks an OACP artifact (profile
+`oacp-artifact-jws-v1`) before a relying party caches or uses it. It needs no
+Grantex account: only the issuer you pin, its JWK Set and its Token Status
+Lists. It uses the standard library only (`crypto/ecdsa`, `compress/zlib`,
+`net/http`).
+
+```go
+issuer := "https://issuer.example" // the issuer you trust, from your configuration
+jwks, err := grantex.NewOacpJWKSFetcher(issuer, grantex.OacpJWKSFetcherOptions{})
+if err != nil {
+    return err
+}
+lists, err := grantex.NewOacpStatusListFetcher(grantex.OacpStatusListFetcherOptions{
+    AllowedPrefixes: []string{issuer + "/status/oacp/"},
+})
+if err != nil {
+    return err
+}
+tenant, merchant, seller := "cten_01", "mch_01", "seller_01"
+result := grantex.VerifyOacpArtifact(ctx, envelopeJSON, payloadJSON, grantex.OacpVerifyOptions{
+    Issuer:            issuer,
+    JWKSFetcher:       jwks,
+    StatusListFetcher: lists.Fetch,
+    ExpectedScope: &grantex.OacpArtifactScope{
+        TenantID: &tenant, MerchantID: &merchant, SellerAgentID: &seller,
+    },
+})
+if !result.Valid {
+    return fmt.Errorf("OACP artifact refused: %s", result.RefusalCode)
+}
+```
+
+The checks run in a fixed order and stop at the first failure, with the same
+refusal codes as the TypeScript and Python SDKs:
+
+| Step | Check | Refusal code |
+|------|-------|--------------|
+| 1 | `signature` is a detached compact JWS (RFC 7515 Appendix F) | `signature_missing_or_placeholder` |
+| 2 | `signature_alg` is `ES256` | `signature_algorithm_unsupported` |
+| 3 | SHA-256 of the RFC 8785 canonical payload equals `payload_hash` | `payload_hash_mismatch` |
+| 4 | Protected header is exactly `alg` `ES256`, `kid` = `issuer_key_id`, `typ` `oacp-artifact+jws` | `detached_jws_verification_failed` |
+| 5 | `issuer` is the pinned issuer; exactly one usable P-256 key with the kid | `issuer_key_untrusted` |
+| 6 | ES256 over the canonical envelope without `signature` | `detached_jws_verification_failed` |
+| 7 | Artifact type, public-safe safety block, no private fields, timestamps, per-type TTL, expected scope | `artifact_missing_or_invalid`, `artifact_not_yet_valid`, `artifact_expired_or_stale`, `artifact_ttl_exceeds_default`, `artifact_scope_mismatch` |
+| 8 | Token Status List entry (draft-ietf-oauth-status-list) is VALID | `artifact_revoked`, `artifact_suspended`, `revocation_status_unavailable` |
+
+Step 8 fails closed: an unreachable, expired, unsigned or undecodable list,
+or no `StatusListFetcher`, refuses the artifact with
+`revocation_status_unavailable`. Set `SkipStatusCheck` only to check
+signatures offline; the result's `Status` is then `not_checked`. The fetchers
+copy the `http.Client` you pass (default `http.DefaultClient`) with redirects
+disabled, read bounded responses within a five-second deadline, refuse status
+URIs outside the allowed prefixes or with a query, fragment, credentials or
+dot segments, cache the JWK Set for ten minutes (refetching an unknown kid at
+most every 30 seconds) and a status list for no longer than its `ttl`. Plain
+http is accepted only on loopback hosts with `AllowLoopbackHTTP`. Both
+fetchers are safe for concurrent use. The shared test vectors are in
+[`spec/examples/oacp/`](../../spec/examples/oacp/oacp-artifact-jws-v1.json).
+
+
+### Verifying OACP mandates
+
+> This is a source addition, not yet in a published release of this module.
+
+`grantex.VerifyOacpMandate` checks a Grantex Intent, Cart or Payment mandate
+(compact ES256 JWT, claims mapped to AP2 v0.2) with the same refusal codes as
+the TypeScript and Python SDKs, and `grantex.CheckOacpMandateChain` checks
+verified claims against each other (`mandate_chain_mismatch`).
+
+```go
+r := grantex.VerifyOacpMandate(ctx, cartJWT, grantex.OacpMandateVerifyOptions{
+	Issuer:            issuer,
+	JWKSFetcher:       jwks,
+	StatusListFetcher: lists.Fetch,
+	ExpectedType:      grantex.OacpMandateCart,
+	ExpectedAudience:  "mch_01",
+})
+if !r.Valid {
+	return fmt.Errorf("mandate refused: %s", r.RefusalCode)
+}
+// store r.JTI and r.MandateHash (hex SHA-256 of the JWT)
+```
+
+Vectors: `spec/examples/oacp/oacp-mandates-v1.json` and `oacp-mandates-v1-extra.json`.
+
+Both verifiers need the issuer's Token Status List. A Grantex deployment
+serves it only with `OACP_STATUS_LIST_PUBLIC_ENABLED=true`; until then every
+artifact and mandate is refused with `revocation_status_unavailable`.
+
 ## Standalone Functions
 
 ```go
@@ -255,7 +355,14 @@ Full documentation at [docs.grantex.dev](https://docs.grantex.dev).
 
 ## License
 
-Apache 2.0
+Apache-2.0 ([LICENSE](https://github.com/mishrasanjeev/grantex/blob/main/packages/go-sdk/LICENSE)).
+This package is open source and free for any use, including commercial use.
+The Grantex auth service, developer portal and hosted services are licensed
+separately under the Orchestrum Personal Use License 1.0; any use of those by
+or for an organisation needs written permission from Orchestrum Technologies LLP (see
+[licensing](https://github.com/mishrasanjeev/grantex/blob/main/LICENSING.md)).
+"Grantex" is a trademark of Orchestrum Technologies LLP
+([trademarks](https://github.com/mishrasanjeev/grantex/blob/main/TRADEMARKS.md)).
 
 ## Ownership
 
